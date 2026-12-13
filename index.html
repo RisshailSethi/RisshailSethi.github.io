@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risshail Sethi · Data & analytics consultant</title>
+<meta name="claude:search" content="A personal portfolio website for a data and analytics consultant in Vancouver. Visitors read a short intro, follow a career timeline drawn as a flight route, browse project cards that open into detail panels, skim a one-page résumé with key figures, and find contact links and personal interests. Warm paper background, serif display type and an orange accent, with an animated particle monogram in the hero.">
+<meta name="description" content="Risshail Sethi: Associate Consultant in Performance Analytics at Mastercard, Vancouver. Data science, payments analytics, and client strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, confident, numerate; a consultant's portfolio, not a startup pitch.
+IDEA: a flight board crossed with a payments ledger: transactions that resolve into a person, a career flown as a route.
+PICTURE: hero canvas of streaming "transaction" particles that cluster into the RS monogram; journey drawn as a dashed flight path.
+COLOUR and TYPE: warm paper, near-black ink, one sharp orange; Fraunces display over Geist text, Geist Mono for small labels.
+LAYOUT: sticky numbered nav, full-bleed hero, then bands: journey, work catalogue with drawer, résumé card, contact and life.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1ea,#121110);--ink:light-dark(#141312,#efece4);--mute:light-dark(#76736c,#9a968d);
+  --soft:light-dark(#4a4844,#c9c5bb);--line:light-dark(#dcd7cb,#2c2a27);--card:light-dark(#fbf9f4,#1a1917);
+  --acc:#f0532a;--acc2:light-dark(rgba(240,83,42,.12),rgba(240,83,42,.18));
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.01em}
+h3{font-size:24px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px);border-top:1px solid var(--line)}
+.tag{font:500 12px/1 var(--mono);color:var(--mute)}
+.tag b{color:var(--acc);font-weight:500}
+.lead{font-size:17px;color:var(--soft);max-width:62ch}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head .tag{display:block;margin-bottom:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,18px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px}
+.logo i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:italic 500 12px var(--serif)}
+.links{display:flex;gap:4px;margin:0 auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:13px;padding:8px 10px;border-radius:99px;color:var(--soft)}
+.links a span{font-family:var(--mono);font-size:11px;color:var(--mute);margin-right:5px}
+.links a:hover,.links a.on{color:var(--ink);background:var(--acc2)}
+.clock{font:12px var(--mono);color:var(--soft);white-space:nowrap}
+.clock::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;grid-template-rows:1fr auto;padding:24px max(5vw,18px) 48px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .meta{position:absolute;top:28px;left:max(5vw,18px)}
+.hero .meta div{margin-top:8px;font:12px var(--mono);color:var(--soft)}
+.hero-copy{position:relative;align-self:end;text-align:center;max-width:760px;margin:0 auto}
+.name{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:22px}
+.name::before,.name::after{content:"";width:40px;height:1px;background:var(--acc)}
+.hero-copy p{font-size:clamp(16px,1.6vw,19px);color:var(--soft);margin:0 auto;max-width:64ch}
+.hero-copy em{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.cta{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-size:14px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc)}.btn.fill:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.about .tag{display:block;margin-bottom:12px}
+.about p{margin:0;font-size:17px}
+.about strong{font-weight:500}
+
+/* journey */
+.route{position:relative;margin-top:8px}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.route .path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
+.route .flown{fill:none;stroke:var(--acc);stroke-width:2}
+.stops{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-top:6px}
+.stop{text-align:left;background:none;border:0;padding:12px 6px 0;color:inherit;font:inherit;cursor:pointer;border-top:2px solid var(--line);transition:border-color .3s}
+.stop.lit{border-color:var(--acc)}
+.stop .yr{font:12px var(--mono);color:var(--acc);display:block}
+.stop .t{font-size:14px;line-height:1.35;display:block;margin-top:6px}
+.stop .s{font-size:12.5px;color:var(--mute);display:block;margin-top:4px;line-height:1.4}
+.stop.tbc .yr::after{content:" · date tbc";color:var(--mute)}
+
+/* catalogue */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--soft);font:13px var(--sans);cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:10px;min-height:230px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card .k{font:12px var(--mono);color:var(--mute);display:flex;justify-content:space-between}
+.card h3{font-size:23px}
+.card p{margin:0;font-size:14.5px;color:var(--soft)}
+.card .fig-n{margin-top:auto;font-family:var(--serif);font-size:30px;color:var(--acc)}
+.card .fig-n small{font:12px var(--sans);color:var(--mute);margin-left:6px}
+.card[hidden]{display:none}
+.drawer{position:fixed;inset:0;z-index:40;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(10,10,10,.45)}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:var(--bg);padding:32px clamp(20px,4vw,40px);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.2);animation:slide .35s ease}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.drawer h3{font-size:36px;margin:14px 0 16px}
+.drawer ul{padding-left:18px;color:var(--soft)}.drawer li{margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font:12px var(--mono);padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:var(--soft)}
+.close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+
+/* resume */
+.cv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+.cv h3{font-size:30px}
+.cv .role{color:var(--soft);font-size:15px;margin:6px 0 18px}
+.cv h4{font:500 12px var(--mono);color:var(--acc);margin:28px 0 10px}
+.cv h4:first-child{margin-top:0}
+.figs{width:100%;border-collapse:collapse}
+.figs td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.figs td:last-child{text-align:right;font-family:var(--serif);font-size:24px;white-space:nowrap;padding-left:12px}
+.figs small{display:block;color:var(--mute);font-size:12.5px}
+.xp{display:grid;gap:18px}
+.xp div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.xp b{font-weight:500}.xp span{font:12px var(--mono);color:var(--mute);white-space:nowrap}
+.xp p{grid-column:1/-1;margin:2px 0 0;font-size:14.5px;color:var(--soft)}
+.honours{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}.honours li{margin-bottom:6px}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.skills span{font-size:13px;padding:5px 11px;border-radius:99px;background:var(--acc2)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.contact h2{font-size:clamp(48px,8vw,96px)}
+.clinks{display:grid;border-top:1px solid var(--line)}
+.clinks a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;gap:4px 12px}
+.clinks a:hover{color:var(--acc)}
+.clinks b{font-weight:500;font-size:18px}.clinks small{grid-column:1;color:var(--mute);font:12.5px var(--mono)}
+.clinks i{grid-row:1/3;grid-column:2;font-style:normal;font-size:20px}
+.life{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;gap:clamp(24px,4vw,56px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:16px;border:1px dashed var(--mute);display:grid;place-items:center;text-align:center;color:var(--mute);font:12px var(--mono);background:repeating-linear-gradient(135deg,transparent 0 12px,var(--acc2) 12px 13px)}
+.ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:22px}
+.ints div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.ints small{display:block;font:11.5px var(--mono);color:var(--mute);margin-bottom:6px}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px var(--mono);color:var(--mute)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.links{display:none}.about,.cv,.contact,.life{grid-template-columns:1fr}.stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.route svg{display:none}.photo{max-width:320px}}
+@media(max-width:600px){.hero{min-height:88vh}.clock{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.card,.drawer aside{transition:none;animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top"><i>rs</i>Risshail Sethi</a>
+  <div class="links">
+    <a href="#top"><span>01</span>Intro</a><a href="#journey"><span>02</span>Journey</a><a href="#work"><span>03</span>Work</a><a href="#resume"><span>04</span>Résumé</a><a href="#contact"><span>05</span>Contact</a>
+  </div>
+  <div class="clock" id="clock">Vancouver</div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="meta"><span class="tag">[ <b>01</b> · intro ]</span><div>100B+ transactions, one person</div></div>
+  <div class="hero-copy">
+    <div class="name">Risshail Sethi</div>
+    <p>Data and analytics consultant. Economist by training, data scientist by habit. I turn billions of payment transactions into decisions airline and retail executives can act on, at <em>Mastercard Performance Analytics</em> in Vancouver. Off the clock: under water, up a wall, or behind a drum kit.</p>
+    <div class="cta"><a class="btn fill" href="#work">See my work</a><a class="btn" href="resume.pdf">Résumé PDF ↓</a></div>
+  </div>
+</header>
+
+<section class="band" style="border-top:0;padding-top:24px">
+  <div class="wrap about reveal">
+    <div><span class="tag">Now</span><p><strong>Associate Consultant, Performance Analytics</strong> at Mastercard, Vancouver. Experiments, forecasting and AI-enabled analytics products for airline, FMCG, hotel and tourism clients.</p></div>
+    <div><span class="tag">Before</span><p>Treasury co-op at <strong>ICICI Bank Canada</strong>, stress-testing C$3B+ in deposits, and research assistant at the Vancouver School of Economics on a published SSRN paper. On the side I ship projects like Tech3000 and Bowhead.</p></div>
+    <div><span class="tag">Trained in</span><p><strong>Bachelor of International Economics</strong>, Minor in Data Science, UBC, with High Distinction (86%). CFA Level I passed (2026).</p></div>
+  </div>
+</section>
+
+<section class="band" id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="tag">[ <b>02</b> · journey ]</span><h2>The route so far</h2></div>
+      <button class="btn" id="replay">↺ Fly it again</button>
+    </div>
+    <p class="lead reveal">I spend my days modelling airline routes, so here is mine. Pick any stop to read more.</p>
+    <div class="route reveal" id="route"></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="tag">[ <b>03</b> · work ]</span><h2>Projects, papers and builds</h2></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="resume">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="tag">[ <b>04</b> · résumé ]</span><h2>The one-page version</h2></div><a class="btn fill" href="resume.pdf">Download résumé ↓</a></div>
+    <div class="cv reveal">
+      <div>
+        <h3>Risshail Sethi</h3>
+        <div class="role">Associate Consultant · Mastercard Performance Analytics · Vancouver, BC</div>
+        <h4>Key figures</h4>
+        <table class="figs" id="figs"></table>
+        <h4>Toolkit</h4>
+        <div class="skills" id="skills"></div>
+      </div>
+      <div>
+        <h4>Experience</h4>
+        <div class="xp" id="xp"></div>
+        <h4>Education</h4>
+        <div class="xp">
+          <div><b>University of British Columbia</b><span>Sep 2021 – Dec 2025</span><p>Bachelor of International Economics (Co-op), Minor in Data Science. Graduated with High Distinction, 86% average.</p></div>
+          <div><b>CFA Institute</b><span>May 2026</span><p>Chartered Financial Analyst (CFA) Program, Level I passed.</p></div>
+        </div>
+        <h4>Honours and leadership</h4>
+        <ul class="honours">
+          <li>Dean's List (2023, 2025)</li>
+          <li>Outstanding International Student Award, C$50,000 in scholarships</li>
+          <li>Finalist, Deloitte DC3 Community Case Competition</li>
+          <li>Finalist, CFAC Stock Pitch (NYSE: ARM)</li>
+          <li>Vice President (Finance), UBC Data Science Club (500 members), from Aug 2022; organized the Pacific Conference on AI and its Datathon</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div><span class="tag">[ <b>05</b> · contact ]</span><h2 style="margin-top:14px">Let's talk.</h2><p class="lead">Open to conversations about analytics, data science and strategy roles, or anything involving airlines, payments, wearables and good data.</p></div>
+      <div class="clinks">
+        <a href="mailto:sethirisshail@gmail.com"><b>Email</b><small>sethirisshail@gmail.com</small><i>↗</i></a>
+        <a href="https://www.linkedin.com/in/risshailsethi"><b>LinkedIn</b><small>in/risshailsethi</small><i>↗</i></a>
+        <a href="https://github.com/RisshailSethi"><b>GitHub</b><small>RisshailSethi · Tech3000, Bowhead</small><i>↗</i></a>
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4991906"><b>SSRN</b><small>research paper</small><i>↗</i></a>
+        <a href="resume.pdf"><b>Résumé</b><small>PDF, one page</small><i>↓</i></a>
+      </div>
+    </div>
+    <div class="life reveal">
+      <div>
+        <span class="tag">Beyond work</span>
+        <h3 style="font-size:clamp(28px,3.4vw,40px);margin-top:12px">Deep water, steep walls, loud drums.</h3>
+        <p class="lead">When I am not in a notebook full of SQL, I am usually diving, climbing, running, or arguing about Formula 1 strategy calls.</p>
+        <div class="ints" id="ints"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><span>© <span id="yr"></span> Risshail Sethi · Vancouver, BC</span><span>Built by hand, hosted on GitHub Pages</span></footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="scrim" data-close></div>
+  <aside><button class="close" data-close aria-label="Close">×</button><div id="dBody"></div></aside>
+</div>
+
+<script>
+{
+const stops=[
+  {y:"Sep 2021",t:"UBC begins",s:"International Economics, later adding a Data Science minor"},
+  {y:"Aug 2022",t:"VP (Finance), Data Science Club",s:"500 members; Pacific Conference on AI and Datathon"},
+  {y:"Sep 2023",t:"Research assistant, VSE",s:"Sentiment and audio analysis of 259 PMQs sessions"},
+  {y:"May 2024",t:"ICICI Bank Canada",s:"Treasury co-op in Toronto: risk, VBA dashboards, C$70M+ in deals"},
+  {y:"May 2025",t:"Mastercard co-op",s:"Market diagnostics; work used by the Mastercard Economics Institute"},
+  {y:"Dec 2025",t:"Graduated, High Distinction",s:"UBC, 86% average"},
+  {y:"Jan 2026",t:"Associate Consultant",s:"Back at Mastercard full time, Performance Analytics"},
+  {y:"May 2026",t:"CFA Level I passed",s:"Chartered Financial Analyst Program"},
+  {y:"Sep 2026",t:"Tech3000",s:"Shipped a public search across 352K+ startup and tech jobs"}
+];
+const work=[
+  {c:"client",k:"Mastercard · 2026",t:"AI-enabled analytics products",p:"Four reusable products that turn one-off competitor benchmarking and trend analyses into scalable workflows.",n:"$14M+",u:"engagements supported",
+   b:["Built in Python and SQL, automating competitor benchmarking and industry-trend dashboards.","Sold across FMCG, airline, hotel and tourism clients, supporting $14M+ in engagements.","Recognized in Mastercard company-wide newsletters."],x:["Python","SQL","Spark","Dashboards"]},
+  {c:"build",k:"Personal build · 2026",t:"Tech3000",p:"One search across 352K+ jobs from 14K+ companies on Ashby, Greenhouse and Lever, boards with no global search of their own.",n:"352K+",u:"jobs indexed",
+   b:["Built and shipped a public job search site with AI coding tools (Claude): no login, just filters and direct links to each posting.","Parses unstructured posting text with regex to infer seniority, years of experience and salary.","A company-discovery pipeline on the Wayback Machine index grew coverage from 3.8K to 14K+ companies.","GitHub Actions refreshes everything every Monday; data-quality checks keep last week's site live if a refresh looks broken.","Non-commercial, and all of the code is public."],x:["Python","GitHub Actions","Regex","GitHub Pages"],l:[["Open Tech3000","https://risshailsethi.github.io/Tech3000/"],["Code on GitHub","https://github.com/RisshailSethi/Tech3000"]]},
+  {c:"build",k:"Personal build · 2026",t:"Bowhead",p:"A health community where pods of friends track sleep, HRV and recovery together, whatever wearable each person uses.",n:"2 wearables",u:"one fair score",
+   b:["Connects WHOOP and Oura through their cloud APIs and syncs daily.","A parity engine ignores each brand's private score and rebuilds one from raw signals, scored against each person's own 30-day baseline, so device bias cancels out.","Recovery Index, Sleep Index and an overall Bowhead Score, with pod leaderboards.","Next.js, Supabase (Postgres with row-level security) and Vercel."],x:["Next.js","Supabase","Vercel","Statistics"],l:[["Open Bowhead","https://bowhead-psi.vercel.app"],["Code on GitHub","https://github.com/RisshailSethi/bowhead"]]},
+  {c:"client",k:"Mastercard · 2026",t:"Where should the airline fly next?",p:"A proxy-market method using payments and flight data to size unserved routes.",n:"7 of 19",u:"routes recommended",
+   b:["Evaluated 19 prospective destinations with a proxy-market methodology combining payments and flight data.","Recommended 7 launches; the airline client has since launched two of them as new routes."],x:["Market sizing","Payments data","Aviation"]},
+  {c:"client",k:"Mastercard · 2026",t:"Merchant categorization with LLMs",p:"LLMs plus clustering to identify and group merchants from raw transaction strings.",n:"Auto",u:"competitor sets",
+   b:["Applied LLMs and clustering in Python to raw payment transaction data.","Automated competitor-set creation and category-level benchmarking, freeing the team for high-value custom analytics."],x:["LLMs","Clustering","Python"]},
+  {c:"client",k:"Mastercard · 2026",t:"Test vs control and forecasting",p:"Experiments and demand forecasts that measure what client initiatives actually moved.",n:"Biweekly",u:"exec readouts",
+   b:["Design and analyze test-vs-control experiments and demand forecasts for multiple airline clients.","Present results to client executives every two weeks to inform commercial decisions.","Lead monthly custom analytics sessions with clients in other industries."],x:["Experimentation","Forecasting","SQL"]},
+  {c:"client",k:"Mastercard · 2026",t:"One database for 30M+ flights",p:"A data model that turns analysts' manual cleaning workarounds into one consolidated flight database.",n:"30M+",u:"flight records",
+   b:["Interviewed the teams using our airline data to capture their manual cleaning workarounds, then codified them into the model.","Integrates 30M+ flight records from multiple sources into one consolidated database used by every airline client."],x:["Data modelling","Hive","Impala"]},
+  {c:"client",k:"ICICI Bank Canada · 2024",t:"Treasury stress testing",p:"Interest rate, liquidity and FX risk across a deposit book, with hedging recommendations.",n:"C$3B+",u:"deposits tested",
+   b:["Stress-tested interest rate, liquidity and foreign exchange risk across C$3B+ in deposits.","Treasury traded assets based on the stress test results and recommendations.","Taught myself VBA and built Excel/VBA dashboards turning 10M+ data points into daily risk insights.","Negotiated and executed C$70M+ in deals, up to C$20M each."],x:["Risk","VBA","Excel"]},
+  {c:"research",k:"VSE, UBC · 2023",t:"Gender equality in British politics",p:"Sentiment, audio-decibel and regression analysis of Prime Minister's Questions, 2015 to 2023.",n:"259",u:"PMQs videos",
+   b:["Applied sentiment analysis, audio decibel analysis and regression in Python to 259 PMQs videos and transcripts.","Analyzed the social media activity of 125 MPs before, during and after COVID-19.","Credited contribution to a paper published on SSRN."],x:["NLP","Regression","Python"],l:[["Read the paper on SSRN","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4991906"]]},
+  {c:"build",k:"Personal build · 2026",t:"SpendThrift",l:[["Code on GitHub","https://github.com/RisshailSethi/spendthrift"]],p:"An AI-native recommender that turns spending habits and travel goals into a Canadian credit card strategy.",n:"100s",u:"cards modelled",
+   b:["Designed a structured database of Canadian credit cards, eligibility rules and welcome bonuses.","Building a recommendation engine for personalized card portfolios.","End to end with AI-assisted tools: Figma, Supabase, GitHub and Vercel.","A personal project, not a product launch."],x:["Supabase","Vercel","Figma"]}
+];
+const figs=[["Payment transactions analyzed","Python, SQL, Spark, Hive, Impala","100B+"],["Engagements supported","4 AI-enabled analytics products","$14M+"],["Deals executed","ICICI Bank Canada Treasury","C$70M+"],["Jobs indexed by Tech3000","from 14K+ companies, refreshed weekly","352K+"],["UBC graduating average","High Distinction","86%"],["CFA Program","CFA Institute","Level I"]];
+const xp=[["Mastercard · Associate Consultant","Jan 2026 – now","Performance Analytics. Experiments, forecasting, AI analytics products and biweekly executive readouts for airline clients; 2 of my 7 recommended routes have launched."],["Mastercard · Associate Consultant Intern","May – Aug 2025","National market diagnostics and merchant-behaviour analyses; work used by the Mastercard Economics Institute."],["ICICI Bank Canada · Financial Data Analyst Intern","May – Aug 2024","Treasury risk stress tests, hedging recommendations and VBA dashboards in Toronto."],["Vancouver School of Economics · Research Assistant","Sep – Dec 2023","Python sentiment, audio and regression analysis for a published SSRN paper."]];
+const skills=["Python","SQL","R","Excel / VBA","Tableau","Apache Spark","Hive","Impala","GitHub Actions","GitLab","Azure","Claude","Data quality checks","LLM classification","Clustering","Forecasting","Experiments"];
+const ints=[["water","Scuba diving"],["wall","Rock climbing"],["road","Running"],["track","Formula 1"],["pitch","Cricket"],["pitch","Football"],["court","Tennis"],["music","Drums"],["music","Ukulele"]];
+const $=s=>document.querySelector(s);
+
+$("#figs").innerHTML=figs.map(f=>`<tr><td>${f[0]}<small>${f[1]}</small></td><td>${f[2]}</td></tr>`).join("");
+$("#xp").innerHTML=xp.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span><p>${x[2]}</p></div>`).join("");
+$("#skills").innerHTML=skills.map(s=>`<span>${s}</span>`).join("");
+$("#ints").innerHTML=ints.map(i=>`<div><small>${i[0]}</small>${i[1]}</div>`).join("");
+$("#yr").textContent=new Date().getFullYear();
+
+/* clock */
+const tick=()=>{try{$("#clock").textContent="Vancouver "+new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver",timeZoneName:"short"}).format(new Date())}catch(e){}};
+tick();setInterval(tick,30000);
+
+/* catalogue + drawer */
+const cats=[["all","All"],["client","Client work"],["research","Research"],["build","Builds"]];
+$("#filters").innerHTML=cats.map((c,i)=>`<button data-f="${c[0]}" class="${i?"":"on"}">${c[1]}</button>`).join("");
+$("#grid").innerHTML=work.map((w,i)=>`<button class="card reveal" data-c="${w.c}" data-i="${i}"><span class="k"><span>${w.k}</span><span>↗</span></span><h3>${w.t}</h3><p>${w.p}</p><span class="fig-n">${w.n}<small>${w.u}</small></span></button>`).join("");
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".card").forEach(c=>c.hidden=b.dataset.f!=="all"&&c.dataset.c!==b.dataset.f)});
+const drawer=$("#drawer");let lastFocus;
+const open=html=>{lastFocus=document.activeElement;$("#dBody").innerHTML=html;drawer.classList.add("open");document.body.style.overflow="hidden";drawer.querySelector(".close").focus()};
+const close=()=>{drawer.classList.remove("open");document.body.style.overflow="";lastFocus&&lastFocus.focus()};
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const w=work[+c.dataset.i];
+  open(`<span class="tag">${w.k}</span><h3>${w.t}</h3><p class="lead">${w.p}</p><ul>${w.b.map(b=>`<li>${b}</li>`).join("")}</ul>${w.l?`<p class="cta" style="justify-content:flex-start">${w.l.map(l=>`<a class="btn" href="${l[1]}">${l[0]} ↗</a>`).join("")}</p>`:""}<div class="chips">${w.x.map(x=>`<span>${x}</span>`).join("")}</div>`)});
+drawer.addEventListener("click",e=>{if(e.target.closest("[data-close]"))close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open"))close()});
+
+/* journey route */
+const route=$("#route"),N=stops.length;
+route.style.setProperty("--n",N);
+const W=1000,H=120;
+const pts=stops.map((s,i)=>[ (i+.5)*W/N, H*.72-Math.sin(i/(N-1)*Math.PI)*H*.5 + (i%2?10:-6)]);
+let d=`M${pts[0][0]},${pts[0][1]}`;
+for(let i=1;i<N;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` Q${cx},${Math.min(y0,y1)-38} ${x1},${y1}`}
+route.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="path" d="${d}"/><path class="flown" id="flown" d="${d}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.5" id="dot${i}"/>`).join("")}<g id="plane"><path d="M-9,-2 L3,-2 L9,0 L3,2 L-9,2 Z M-2,-2 L-6,-9 L-3,-9 L3,-2 Z M-2,2 L-6,9 L-3,9 L3,2 Z M-9,-1 L-12,-5 L-10,-5 L-7,-1 Z M-9,1 L-12,5 L-10,5 L-7,1 Z" fill="var(--acc)"/></g></svg>
+<div class="stops">${stops.map((s,i)=>`<button class="stop${s.tbc?" tbc":""}" data-i="${i}"><span class="yr">${s.y}</span><span class="t">${s.t}</span><span class="s">${s.s}</span></button>`).join("")}</div>`;
+const flown=$("#flown"),plane=$("#plane"),L=flown.getTotalLength();
+const stopLen=pts.map(p=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=4){const q=flown.getPointAtLength(l),dd=(q.x-p[0])**2+(q.y-p[1])**2;if(dd<bd){bd=dd;best=l}}return best});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let raf;
+const setAt=l=>{flown.style.strokeDasharray=`${l} ${L}`;const a=flown.getPointAtLength(l),b=flown.getPointAtLength(Math.min(L,l+1));
+  plane.setAttribute("transform",`translate(${a.x},${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`);
+  stopLen.forEach((sl,i)=>{const on=l>=sl-2;$("#dot"+i).setAttribute("fill",on?"var(--acc)":"var(--bg)");$("#dot"+i).setAttribute("stroke",on?"var(--acc)":"var(--mute)");document.querySelectorAll(".stop")[i].classList.toggle("lit",on)})};
+const fly=(to=L)=>{cancelAnimationFrame(raf);if(reduce){setAt(to);return}const t0=performance.now(),dur=900+2600*to/L;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-(-2*k+2)**2/2;setAt(to*e);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+setAt(0);
+$("#replay").addEventListener("click",()=>fly());
+route.addEventListener("click",e=>{const b=e.target.closest(".stop");if(!b)return;const i=+b.dataset.i,s=stops[i];fly(stopLen[i]);
+  const w=work.find(w=>w.t.toLowerCase().includes(s.t.split(" ")[0].toLowerCase()));
+  open(`<span class="tag">${s.y}</span><h3>${s.t}</h3><p class="lead">${s.s}.</p>${w?`<ul>${w.b.map(b=>`<li>${b}</li>`).join("")}</ul>`:""}`)});
+const ioR=new IntersectionObserver(es=>{if(es[0].isIntersecting){fly();ioR.disconnect()}},{threshold:.4});ioR.observe(route);
+
+/* reveal */
+const ioV=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ioV.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>ioV.observe(el));
+
+/* nav highlight */
+const secs=["top","journey","work","resume","contact"].map(id=>document.getElementById(id));
+const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>ioN.observe(s));
+
+/* hero: transactions converge into the monogram */
+const cv=$("#field"),ctx=cv.getContext("2d");let P=[],tgt=[],Wd,Ht,dpr,mx=-1e4,my=-1e4,t0=performance.now();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const build=()=>{dpr=Math.min(2,devicePixelRatio||1);Wd=cv.clientWidth;Ht=cv.clientHeight;cv.width=Wd*dpr;cv.height=Ht*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const off=document.createElement("canvas"),o=off.getContext("2d");off.width=Wd;off.height=Ht;
+  const fs=Math.min(Wd*(Wd<600?.6:.4),Ht*.54);o.fillStyle="#000";o.textAlign="center";o.textBaseline="middle";
+  o.font=`400 ${fs}px Fraunces, Georgia, serif`;o.fillText("RS",Wd/2,Ht*.33);
+  const data=o.getImageData(0,0,Wd,Ht).data,gap=Wd<600?4:6;tgt=[];
+  for(let y=0;y<Ht;y+=gap)for(let x=0;x<Wd;x+=gap)if(data[(y*Wd+x)*4+3]>128)tgt.push([x,y]);
+  const n=tgt.length+Math.round(Wd/6);
+  P=Array.from({length:n},(_,i)=>{const p=P[i]||{x:Math.random()*Wd,y:Math.random()*Ht,vx:0,vy:0};p.t=tgt[i]||null;p.r=Math.random();p.ph=Math.random()*6.28;p.sx=p.x;p.sy=p.y;if(reduce&&p.t){p.x=p.t[0];p.y=p.t[1]}return p});if(reduce)requestAnimationFrame(draw)};
+const draw=()=>{const now=performance.now(),ink=getComputedStyle(document.body).color,acc="#f0532a",k=reduce?1:Math.min(1,(now-t0)/2600),e=1-(1-k)**3;
+  ctx.clearRect(0,0,Wd,Ht);
+  for(const p of P){
+    if(p.t){let tx=p.sx+(p.t[0]-p.sx)*e,ty=p.sy+(p.t[1]-p.sy)*e;
+      const dx=tx-mx,dy=ty-my,dd=dx*dx+dy*dy;if(dd<6400){const f=(1-Math.sqrt(dd)/80)*14;tx+=dx/Math.sqrt(dd+1)*f;ty+=dy/Math.sqrt(dd+1)*f}
+      p.x+=(tx-p.x)*(k<1?1:.18);p.y+=(ty-p.y)*(k<1?1:.18);
+      p.x+=Math.sin(now/900+p.ph)*.15;p.y+=Math.cos(now/1100+p.ph)*.15}
+    else{p.x+=.6+p.r*1.4;p.y+=Math.sin(now/1400+p.ph)*.35;if(p.x>Wd+10){p.x=-10;p.y=Math.random()*Ht}}
+    ctx.globalAlpha=p.t?.85:.3;ctx.fillStyle=p.t&&p.r<.07?acc:(p.t?ink:acc);
+    ctx.fillRect(p.x,p.y,p.t?2:1.4,p.t?2:1.4)}
+  ctx.globalAlpha=1;if(!reduce)requestAnimationFrame(draw)};
+const start=()=>{build();t0=performance.now();if(!reduce)requestAnimationFrame(draw)};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(start);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();t0=performance.now()-2000},150)});
+cv.parentElement.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.parentElement.addEventListener("pointerleave",()=>{mx=my=-1e4});
+}
+</script>
+</body>
+</html>
