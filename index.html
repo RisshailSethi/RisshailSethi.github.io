@@ -108,6 +108,44 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;pa
 .chips span{font:12px var(--mono);padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:var(--soft)}
 .close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 
+/* playground */
+.play{margin-top:72px}
+.play-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.play-head h3{font-size:clamp(28px,3.4vw,38px)}
+.play-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.box header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.box h4{margin:0;font:400 24px/1.1 var(--serif)}
+.box header a{font:12px var(--mono);color:var(--mute);text-decoration:none;white-space:nowrap}
+.box header a:hover{color:var(--acc)}
+.box .hint{margin:0;font-size:13.5px;color:var(--soft)}
+.box textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:13.5px/1.5 var(--sans);padding:10px}
+.box textarea:focus,.box input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.parsed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.parsed div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.parsed small{display:block;font:11.5px var(--mono);color:var(--mute)}
+.parsed b{font-weight:500;font-size:15px}
+.parsed .hit{border-color:var(--acc);background:var(--acc2)}
+.samples{display:flex;gap:6px;flex-wrap:wrap}
+.samples button,.seg button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--soft);font:12.5px var(--sans);cursor:pointer}
+.samples button:hover{border-color:var(--acc)}
+.seg{display:inline-flex;gap:4px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13.5px;align-items:center}
+.sl output{font:13px var(--mono);color:var(--ink);text-align:right}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ring{--v:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--v)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:400 30px var(--serif)}
+.mini{display:grid;gap:6px;font-size:13px;color:var(--soft)}
+.mini div{display:flex;justify-content:space-between;gap:8px}.mini b{font-weight:500;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.note{font:11.5px/1.4 var(--mono);color:var(--mute);margin:auto 0 0}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.status{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--acc2)}
+.status b{font-weight:500}
+@media(max-width:1000px){.play-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* resume */
 .cv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
 .cv h3{font-size:30px}
@@ -194,6 +232,50 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
+
+    <div class="play" id="play">
+      <div class="play-head reveal">
+        <h3>Try the side projects</h3>
+        <p class="lead" style="margin:0;max-width:52ch">Tiny working slices of each build, running right here. The real things are one click away.</p>
+      </div>
+      <div class="play-grid">
+
+        <div class="box reveal" id="t3k">
+          <header><h4>Tech3000</h4><a href="https://risshailsethi.github.io/Tech3000/">open site ↗</a></header>
+          <p class="hint">Job posts are messy text. Paste one in, and the same kind of regex rules Tech3000 uses pull out the fields you can filter on.</p>
+          <div class="samples" id="t3kS"></div>
+          <label class="sr" for="t3kIn" style="position:absolute;left:-9999px">Job posting text</label>
+          <textarea id="t3kIn" spellcheck="false"></textarea>
+          <div class="parsed" id="t3kOut"></div>
+          <p class="note">Simplified rules for this demo. The live site searches 352K+ jobs from 14K+ companies.</p>
+        </div>
+
+        <div class="box reveal" id="bwh">
+          <header><h4>Bowhead</h4><a href="https://bowhead-psi.vercel.app">open app ↗</a></header>
+          <p class="hint">Scores each signal against your own 30-day baseline, so two different wearables give the same answer. Move the sliders, then switch devices.</p>
+          <div class="seg" id="bwhDev"><button class="on" data-b="1">WHOOP</button><button data-b="0.8">Oura (reads HRV 20% low)</button></div>
+          <label class="sl">HRV today vs your usual<output id="bwhHo"></output><input type="range" id="bwhH" min="-40" max="40" value="8"></label>
+          <label class="sl">Resting HR vs your usual<output id="bwhRo"></output><input type="range" id="bwhR" min="-8" max="8" value="-2"></label>
+          <label class="sl">Sleep last night<output id="bwhSo"></output><input type="range" id="bwhS" min="4" max="10" step="0.25" value="7.25"></label>
+          <div class="score"><div class="ring" id="bwhRing"><span id="bwhScore">0</span></div>
+            <div class="mini"><div>Recovery Index<b id="bwhRec"></b></div><div>Sleep Index<b id="bwhSl"></b></div><div>Device reads HRV<b id="bwhRaw"></b></div></div></div>
+          <p class="note">Bowhead Score = 60% recovery + 40% sleep. Simplified from the app's parity engine.</p>
+        </div>
+
+        <div class="box reveal" id="spt">
+          <header><h4>SpendThrift</h4><a href="https://risshailsethi.github.io/spendthrift/">open site ↗</a></header>
+          <p class="hint">Will you hit the welcome bonus in time? This is SpendThrift's bonus tracker in miniature.</p>
+          <label class="sl">Minimum spend for the bonus<output id="sptMo"></output><input type="range" id="sptM" min="1000" max="15000" step="500" value="6000"></label>
+          <label class="sl">Spent so far<output id="sptSo"></output><input type="range" id="sptS" min="0" max="15000" step="100" value="2400"></label>
+          <label class="sl">Days left<output id="sptDo"></output><input type="range" id="sptD" min="1" max="180" value="45"></label>
+          <label class="sl">Your usual monthly spend<output id="sptUo"></output><input type="range" id="sptU" min="500" max="8000" step="100" value="2500"></label>
+          <div class="bar" aria-hidden="true"><i id="sptBar"></i></div>
+          <div class="status" id="sptOut" aria-live="polite"></div>
+          <p class="note">Sample numbers. The live site also tracks deadlines, fees, eligibility and points.</p>
+        </div>
+
+      </div>
+    </div>
   </div>
 </section>
 
@@ -278,7 +360,7 @@ const work=[
    b:["Built in Python and SQL, automating competitor benchmarking and industry-trend dashboards.","Sold across FMCG, airline, hotel and tourism clients, supporting $14M+ in engagements.","Recognized in Mastercard company-wide newsletters."],x:["Python","SQL","Spark","Dashboards"]},
   {c:"build",k:"Personal build · 2026",t:"Tech3000",p:"One search across 352K+ jobs from 14K+ companies on Ashby, Greenhouse and Lever, boards with no global search of their own.",n:"352K+",u:"jobs indexed",
    b:["Built and shipped a public job search site with AI coding tools (Claude): no login, just filters and direct links to each posting.","Parses unstructured posting text with regex to infer seniority, years of experience and salary.","A company-discovery pipeline on the Wayback Machine index grew coverage from 3.8K to 14K+ companies.","GitHub Actions refreshes everything every Monday; data-quality checks keep last week's site live if a refresh looks broken.","Non-commercial, and all of the code is public."],x:["Python","GitHub Actions","Regex","GitHub Pages"],l:[["Open Tech3000","https://risshailsethi.github.io/Tech3000/"],["Code on GitHub","https://github.com/RisshailSethi/Tech3000"]]},
-  {c:"build",k:"Personal build · 2026",t:"Bowhead",p:"A health community where pods of friends track sleep, HRV and recovery together, whatever wearable each person uses.",n:"2 wearables",u:"one fair score",
+  {c:"build",k:"Personal build · 2026",t:"Bowhead",p:"A health community where pods of friends track sleep, HRV and recovery together, whatever wearable each person uses.",n:"2",u:"wearables, one fair score",
    b:["Connects WHOOP and Oura through their cloud APIs and syncs daily.","A parity engine ignores each brand's private score and rebuilds one from raw signals, scored against each person's own 30-day baseline, so device bias cancels out.","Recovery Index, Sleep Index and an overall Bowhead Score, with pod leaderboards.","Next.js, Supabase (Postgres with row-level security) and Vercel."],x:["Next.js","Supabase","Vercel","Statistics"],l:[["Open Bowhead","https://bowhead-psi.vercel.app"],["Code on GitHub","https://github.com/RisshailSethi/bowhead"]]},
   {c:"client",k:"Mastercard · 2026",t:"Where should the airline fly next?",p:"A proxy-market method using payments and flight data to size unserved routes.",n:"7 of 19",u:"routes recommended",
    b:["Evaluated 19 prospective destinations with a proxy-market methodology combining payments and flight data.","Recommended 7 launches; the airline client has since launched two of them as new routes."],x:["Market sizing","Payments data","Aviation"]},
@@ -292,8 +374,8 @@ const work=[
    b:["Stress-tested interest rate, liquidity and foreign exchange risk across C$3B+ in deposits.","Treasury traded assets based on the stress test results and recommendations.","Taught myself VBA and built Excel/VBA dashboards turning 10M+ data points into daily risk insights.","Negotiated and executed C$70M+ in deals, up to C$20M each."],x:["Risk","VBA","Excel"]},
   {c:"research",k:"VSE, UBC · 2023",t:"Gender equality in British politics",p:"Sentiment, audio-decibel and regression analysis of Prime Minister's Questions, 2015 to 2023.",n:"259",u:"PMQs videos",
    b:["Applied sentiment analysis, audio decibel analysis and regression in Python to 259 PMQs videos and transcripts.","Analyzed the social media activity of 125 MPs before, during and after COVID-19.","Credited contribution to a paper published on SSRN."],x:["NLP","Regression","Python"],l:[["Read the paper on SSRN","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4991906"]]},
-  {c:"build",k:"Personal build · 2026",t:"SpendThrift",l:[["Code on GitHub","https://github.com/RisshailSethi/spendthrift"]],p:"An AI-native recommender that turns spending habits and travel goals into a Canadian credit card strategy.",n:"100s",u:"cards modelled",
-   b:["Designed a structured database of Canadian credit cards, eligibility rules and welcome bonuses.","Building a recommendation engine for personalized card portfolios.","End to end with AI-assisted tools: Figma, Supabase, GitHub and Vercel.","A personal project, not a product launch."],x:["Supabase","Vercel","Figma"]}
+  {c:"build",k:"Personal build · 2026",t:"SpendThrift",l:[["Open SpendThrift","https://risshailsethi.github.io/spendthrift/"],["Code on GitHub","https://github.com/RisshailSethi/spendthrift"]],p:"A credit card churning tracker for Canadian cards that replaces the usual spreadsheet: bonuses, deadlines, fees, eligibility and points.",n:"59",u:"cards in the catalog",
+   b:["Tracks welcome bonus progress, spend deadlines and annual fee reminders, with Add to calendar links.","Checks bonus eligibility under each bank's rules and plans the next card for each person in a household.","Points valuations, redemption and transfer calculators, credit health charts and statement CSV import.","No sign-up and no server: data stays in the visitor's browser. Next.js, TypeScript and Tailwind, with Vitest tests run before every deploy."],x:["Next.js","TypeScript","Tailwind","Vitest"]}
 ];
 const figs=[["Payment transactions analyzed","Python, SQL, Spark, Hive, Impala","100B+"],["Engagements supported","4 AI-enabled analytics products","$14M+"],["Deals executed","ICICI Bank Canada Treasury","C$70M+"],["Jobs indexed by Tech3000","from 14K+ companies, refreshed weekly","352K+"],["UBC graduating average","High Distinction","86%"],["CFA Program","CFA Institute","Level I"]];
 const xp=[["Mastercard · Associate Consultant","Jan 2026 – now","Performance Analytics. Experiments, forecasting, AI analytics products and biweekly executive readouts for airline clients; 2 of my 7 recommended routes have launched."],["Mastercard · Associate Consultant Intern","May – Aug 2025","National market diagnostics and merchant-behaviour analyses; work used by the Mastercard Economics Institute."],["ICICI Bank Canada · Financial Data Analyst Intern","May – Aug 2024","Treasury risk stress tests, hedging recommendations and VBA dashboards in Toronto."],["Vancouver School of Economics · Research Assistant","Sep – Dec 2023","Python sentiment, audio and regression analysis for a published SSRN paper."]];
@@ -350,6 +432,58 @@ route.addEventListener("click",e=>{const b=e.target.closest(".stop");if(!b)retur
   const w=work.find(w=>w.t.toLowerCase().includes(s.t.split(" ")[0].toLowerCase()));
   open(`<span class="tag">${s.y}</span><h3>${s.t}</h3><p class="lead">${s.s}.</p>${w?`<ul>${w.b.map(b=>`<li>${b}</li>`).join("")}</ul>`:""}`)});
 const ioR=new IntersectionObserver(es=>{if(es[0].isIntersecting){fly();ioR.disconnect()}},{threshold:.4});ioR.observe(route);
+
+/* playground: Tech3000 parser */
+const t3kSamples=[
+  ["Analyst post","Senior Data Analyst, Payments (Hybrid, Toronto). You have 3+ years of experience with SQL and Python. Salary range: $95,000 - $120,000 CAD."],
+  ["Intern post","Machine Learning Intern, Summer 2027. Fully remote within Canada. Currently enrolled in a degree program. $35/hour."],
+  ["Lead post","Staff Engineer, Platform. On-site in San Francisco, 5 days a week. 8-10 years building distributed systems. $210K–$260K + equity."]];
+const fmt=n=>n>=1000?"$"+Math.round(n/1000)+"K":"$"+n;
+const parseJob=t=>{const x=t.toLowerCase();
+  const lvl=/\b(intern|co-?op|internship)\b/.test(x)?"Intern":/\b(staff|principal|director|head of|vp)\b/.test(x)?"Staff+":/\b(senior|sr\.?|lead)\b/.test(x)?"Senior":/\b(junior|jr\.?|new grad|entry)\b/.test(x)?"Entry":/\b(manager)\b/.test(x)?"Manager":"Mid";
+  let yrs="—";const ym=x.match(/(\d{1,2})\s*(?:\+|plus)?\s*(?:-|–|to)?\s*(\d{1,2})?\s*\+?\s*years?/);if(ym)yrs=ym[2]?`${ym[1]}–${ym[2]} yrs`:`${ym[1]}+ yrs`;
+  let sal="—";const sm=t.match(/\$\s?(\d[\d,.]*)\s*([kK])?\s*(?:-|–|to)\s*\$?\s?(\d[\d,.]*)\s*([kK])?/);
+  if(sm){const v=(n,k)=>parseFloat(n.replace(/,/g,""))*(k?1000:1);sal=`${fmt(v(sm[1],sm[2]))}–${fmt(v(sm[3],sm[4]||sm[2]))}`}
+  else{const hm=t.match(/\$\s?(\d+(?:\.\d+)?)\s*(?:\/|per\s)\s*h(?:ou)?r/i);if(hm)sal=`$${hm[1]}/hr`}
+  const mode=/\bhybrid\b/.test(x)?"Hybrid":/\bremote\b/.test(x)?"Remote":/\b(on-?site|in office|in person)\b/.test(x)?"On-site":"—";
+  return [["Level",lvl],["Experience",yrs],["Salary",sal],["Work mode",mode]]};
+const t3kIn=$("#t3kIn"),t3kOut=$("#t3kOut");
+const t3kRun=()=>{t3kOut.innerHTML=parseJob(t3kIn.value).map(([k,v])=>`<div class="${v!=="—"?"hit":""}"><small>${k}</small><b></b></div>`).join("");
+  parseJob(t3kIn.value).forEach(([k,v],i)=>t3kOut.children[i].querySelector("b").textContent=v)};
+$("#t3kS").innerHTML=t3kSamples.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join("");
+$("#t3kS").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;t3kIn.value=t3kSamples[+b.dataset.i][1];t3kRun()});
+t3kIn.value=t3kSamples[0][1];t3kIn.addEventListener("input",t3kRun);t3kRun();
+
+/* playground: Bowhead parity */
+const erf=z=>{const t=1/(1+.3275911*Math.abs(z)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z);return z<0?-y:y};
+const cdf=z=>.5*(1+erf(z/Math.SQRT2));
+let bias=1;
+const bwh=()=>{const h=+$("#bwhH").value,rh=+$("#bwhR").value,sl=+$("#bwhS").value;
+  const base=62,today=base*(1+h/100);
+  const devBase=base*bias,devToday=today*bias;           // the device's bias hits both days
+  const zH=(Math.log(devToday)-Math.log(devBase))/0.18, zR=-rh/3, zS=(Math.min(sl,8)-7.5)/0.75;
+  const rec=Math.round(100*cdf(0.55*zH+0.25*zR+0.2*zS+0.25));
+  const sleep=Math.round(75*Math.min(1,sl/8)+25*0.85);
+  const score=Math.round(.6*rec+.4*sleep);
+  $("#bwhHo").textContent=(h>0?"+":"")+h+"%";$("#bwhRo").textContent=(rh>0?"+":"")+rh+" bpm";$("#bwhSo").textContent=sl+" h";
+  $("#bwhRec").textContent=rec;$("#bwhSl").textContent=sleep;$("#bwhRaw").textContent=Math.round(devToday)+" ms";
+  $("#bwhScore").textContent=score;$("#bwhRing").style.setProperty("--v",score)};
+["#bwhH","#bwhR","#bwhS"].forEach(id=>$(id).addEventListener("input",bwh));
+$("#bwhDev").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bias=+b.dataset.b;
+  document.querySelectorAll("#bwhDev button").forEach(x=>x.classList.toggle("on",x===b));bwh()});
+bwh();
+
+/* playground: SpendThrift bonus tracker */
+const money=n=>"$"+Math.round(n).toLocaleString("en-CA");
+const spt=()=>{const m=+$("#sptM").value,sEl=$("#sptS");sEl.max=m;const sp=Math.min(+sEl.value,m),d=+$("#sptD").value,u=+$("#sptU").value;
+  $("#sptMo").textContent=money(m);$("#sptSo").textContent=money(sp);$("#sptDo").textContent=d+" days";$("#sptUo").textContent=money(u)+"/mo";
+  const left=m-sp,perDay=left/d,expected=u/30*d;$("#sptBar").style.width=(sp/m*100)+"%";
+  const out=$("#sptOut");
+  if(left<=0){out.innerHTML="<b>Bonus unlocked.</b> Minimum spend met, so the points should post after the statement closes."}
+  else if(expected>=left){const day=Math.ceil(left/(u/30));out.innerHTML=`<b>On track.</b> ${money(left)} to go, about ${money(perDay)} a day. At your usual pace you get there in ${day} days, with ${d-day} to spare.`}
+  else{out.innerHTML=`<b>At risk.</b> You need ${money(left)} in ${d} days (${money(perDay)} a day), but your usual spend only covers about ${money(expected)}. Move bills or planned purchases onto this card.`}};
+["#sptM","#sptS","#sptD","#sptU"].forEach(id=>$(id).addEventListener("input",spt));
+spt();
 
 /* reveal */
 const ioV=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ioV.unobserve(e.target)}}),{threshold:.12});
